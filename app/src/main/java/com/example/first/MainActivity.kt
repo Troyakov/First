@@ -23,8 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.first.ui.theme.FirstTheme
@@ -58,8 +56,7 @@ fun DemoScreen(modifier: Modifier = Modifier) {
         OutlinedTextField(
             value = input,
             onValueChange = { input = it },
-            label = { Text("Аршин") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            label = { Text("Введите символ") },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -73,12 +70,12 @@ fun DemoScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(onClick = {
-            val arshin = input.trim().toDoubleOrNull()
-            result = if (arshin != null) {
-                val meters = arshin * 0.7112
-                "%.2f".format(meters).trimEnd('0').trimEnd('.')
-            } else {
-                "Введите число!"
+            val ch = input.trim().firstOrNull()
+            result = when {
+                ch == null -> "Непредусмотренный вариант!"
+                ch in '0'..'9' -> "Это цифра!"
+                ch == '&' || ch == '#' || ch == '<' -> "Это спец символ!"
+                else -> "Непредусмотренный вариант!"
             }
         }) {
             Text("OK")
